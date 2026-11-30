@@ -371,6 +371,8 @@ export const publications: Publication[] = [
     authors: 'Yao Wang; Junxiang Yang; Kaiyuan Wang; Yun Yang',
     title: 'Highly Integrated Hybrid Inductive and Capacitive Power Transfer System With Asymmetrical Printed-Circuit-Board-Based Self-Resonator',
     venue: 'IEEE Transactions on Power Electronics, vol. 40, no. 7, pp. 10254-10264',
+    noteZh: '获 2026 年 IEEE TPEL 优秀论文奖二等奖（Junxiang Yang 为第二作者）。',
+    noteEn: '2026 IEEE TPEL Second Place Prize Paper Award (Junxiang Yang, second author).',
     links: [{ label: 'DOI', href: 'https://doi.org/10.1109/TPEL.2025.3547902' }],
     selected: true,
     relatedProjectSlugs: [

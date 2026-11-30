@@ -74,6 +74,36 @@ export const labInfo = {
 
 export const awards = [
   {
+    date: '2026-11',
+    title: 'IEEE TPEL Second Place Prize Paper Award',
+    organization: 'IEEE Power Electronics Society (PELS)',
+    descriptionZh:
+      '与 Yao Wang、Kaiyuan Wang 和 Yun Yang 合著的混合无线电能传输论文获 2026 年 IEEE TPEL 优秀论文奖二等奖。论文发表于 2025 年，我为第二作者。',
+    description:
+      'The team received the 2026 award for a 2025 paper on hybrid wireless power transfer, co-authored by Yao Wang, Junxiang Yang (second author), Kaiyuan Wang, and Yun Yang.',
+    highlight: true,
+    badge: 'Second Place',
+    links: [
+      { label: 'IEEE PELS', href: 'https://pels.org/awards/transactions-on-power-electronics-prize-paper-award/' },
+      { label: 'NTU EEE · LinkedIn', href: 'https://www.linkedin.com/posts/ntueee-ntueee-ntusg-ugcPost-7530470852719525888-SVZh/' },
+      { label: 'DOI', href: 'https://doi.org/10.1109/TPEL.2025.3547902' }
+    ],
+    photos: [
+      {
+        src: '/images/research/tpel-prize-paper-2026-1.jpg',
+        alt: 'Junxiang Yang holding a PCB resonator alongside lab colleagues holding award plaques',
+        width: 1280,
+        height: 717
+      },
+      {
+        src: '/images/research/tpel-prize-paper-2026-2.jpg',
+        alt: 'Junxiang Yang holding his TPEL award plaque and other research award certificates',
+        width: 480,
+        height: 269
+      }
+    ]
+  },
+  {
     date: '2025-08',
     title: 'Best Paper Award',
     organization: '20th IEEE Conference on Industrial Electronics & Applications (ICIEA 2025)',

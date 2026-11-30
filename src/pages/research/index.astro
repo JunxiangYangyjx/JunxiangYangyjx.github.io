@@ -78,17 +78,39 @@ import { withBase } from '../../utils/links';
         </div>
 
         <div class="rounded-lg border border-line p-5">
-          <h2 class="text-xl font-semibold text-ink">Awards</h2>
+          <h2 id="awards" class="scroll-mt-24 text-xl font-semibold text-ink">Awards</h2>
           <div class="mt-5 space-y-4">
             {awards.map((item) => (
               <article class={`rounded-lg border p-4 ${item.highlight ? 'border-accent bg-soft' : 'border-line'}`}>
                 <div class="flex flex-wrap items-center gap-2">
                   <p class="text-sm font-semibold text-accent">{item.date}</p>
-                  {item.highlight && <span class="rounded-md bg-white px-2 py-1 text-xs font-semibold text-accent">Best Paper</span>}
+                  {item.highlight && <span class="rounded-md bg-white px-2 py-1 text-xs font-semibold text-accent">{item.badge ?? 'Best Paper'}</span>}
                 </div>
                 <h3 class="mt-3 font-semibold text-ink">{item.title}</h3>
                 <p class="mt-1 text-sm font-semibold text-muted">{item.organization}</p>
-                <p class="mt-2 text-sm leading-6 text-muted">{item.description}</p>
+                {item.descriptionZh ? (
+                  <>
+                    <p data-lang-panel="research" data-lang="cn" class="mt-2 text-sm leading-6 text-muted">{item.descriptionZh}</p>
+                    <p data-lang-panel="research" data-lang="en" hidden class="mt-2 text-sm leading-6 text-muted">{item.description}</p>
+                  </>
+                ) : <p class="mt-2 text-sm leading-6 text-muted">{item.description}</p>}
+                {item.photos && (
+                  <figure class="mt-3">
+                    <div class="grid grid-cols-2 gap-2">
+                      {item.photos.map((photo) => (
+                        <a class="block" href={withBase(photo.src)}>
+                          <img class="h-auto w-full rounded-md" src={withBase(photo.src)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+                        </a>
+                      ))}
+                    </div>
+                    <figcaption class="mt-1 text-xs text-muted">Photos: NTU EEE</figcaption>
+                  </figure>
+                )}
+                {item.links && (
+                  <div class="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-sm font-semibold text-accent">
+                    {item.links.map((link) => <a class="hover:text-accent-strong" href={link.href}>{link.label}</a>)}
+                  </div>
+                )}
               </article>
             ))}
           </div>
