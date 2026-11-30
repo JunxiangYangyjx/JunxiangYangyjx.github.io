@@ -13,6 +13,7 @@ const researchItems = [
   { label: 'Overview', href: '/research/' },
   { label: 'Projects', href: '/research/projects/' },
   { label: 'Publications', href: '/research/publications/' },
+  { label: 'Awards', href: '/research/#awards' },
   { label: 'CV', href: '/research/cv/' }
 ];
 
@@ -52,9 +53,9 @@ const lifeItems = [
       </div>
     </nav>
 
-    <details class="relative md:hidden">
+    <details class="relative md:hidden" data-mobile-menu>
       <summary class="list-none rounded-md border border-line px-3 py-2 text-sm font-semibold text-ink">Menu</summary>
-      <nav class="absolute right-0 top-12 w-72 rounded-lg border border-line bg-white p-4 shadow-lg" aria-label="Mobile navigation">
+      <nav class="absolute right-0 top-12 max-h-[calc(100dvh-5rem)] w-72 overflow-y-auto rounded-lg border border-line bg-white p-4 shadow-lg" aria-label="Mobile navigation">
         <a class="block rounded-md px-3 py-2 font-semibold text-ink hover:bg-soft" href={withBase('/')}>Home</a>
         <p class="mt-3 px-3 text-xs font-semibold uppercase tracking-widest text-muted">Study & Research</p>
         {researchItems.map((item) => <a class="block rounded-md px-3 py-2 text-sm text-muted hover:bg-soft hover:text-accent" href={withBase(item.href)}>{item.label}</a>)}
@@ -64,3 +65,10 @@ const lifeItems = [
     </details>
   </div>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
+  });
+</script>

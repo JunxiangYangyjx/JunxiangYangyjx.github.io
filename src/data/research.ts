@@ -191,7 +191,7 @@ export const projects: ResearchProject[] = [
     titleZh: 'Self-resonant PCB-based hybrid WPT 系统频率控制',
     titleEn: 'Frequency Control for Self-Resonant PCB-Based Hybrid WPT Systems',
     year: '2025-2026',
-    status: 'Manuscript',
+    status: 'Published online',
     categoryZh: '系统建模与控制',
     categoryEn: 'System Modeling and Control',
     summaryZh:
@@ -221,8 +221,16 @@ export const projects: ResearchProject[] = [
         '通过电路模型增强的频率控制思路，将模型辨识、系统响应分析和实验平台验证结合起来，评估不同控制策略的动态性能。',
       approachEn:
         'The model-enhanced frequency-control approach combines model identification, system response analysis, and experimental validation to evaluate the dynamic performance of different control strategies.',
-      outcomesZh: ['搭建完整实验平台', '完成系统等效模型与参数验证', '比较不同频率控制策略的暂态调节性能'],
-      outcomesEn: ['Built a complete experimental platform', 'Validated the system equivalent model and parameters', 'Compared transient regulation performance across frequency-control strategies']
+      outcomesZh: [
+        '实验中，模型阻抗拟合误差约为 0.4%，输入电流估计的平均归一化均方根误差低于 5%。',
+        '采用相同的 PI 参数时，相较于常规 PI 控制，所提方法在四次暂态测试中的调节时间均缩短超过 75%。',
+        '改善最大的测试中，调节时间从 73.0 ms 降至 2.99 ms。'
+      ],
+      outcomesEn: [
+        'The impedance fitting error was approximately 0.4%, and the estimated input current had an average normalized root-mean-square error below 5% in the experiments.',
+        'With the same PI gains, the proposed method reduced settling time by more than 75% relative to conventional PI control in all four transient tests.',
+        'The largest improvement was from 73.0 ms to 2.99 ms.'
+      ]
     }
   },
   {
