@@ -83,6 +83,12 @@ export const awards = [
       'The team received the 2026 award for a 2025 paper on hybrid wireless power transfer, co-authored by Yao Wang, Junxiang Yang (second author), Kaiyuan Wang, and Yun Yang.',
     highlight: true,
     badge: 'Second Place',
+    certificate: {
+      src: '/images/research/tpel-2026-prize-paper-plaque.png',
+      alt: '2026 IEEE TPEL Second Place Prize Paper Award plaque presented to Junxiang Yang',
+      width: 1672,
+      height: 941
+    },
     links: [
       { label: 'IEEE PELS', href: 'https://pels.org/awards/transactions-on-power-electronics-prize-paper-award/' },
       { label: 'NTU EEE · LinkedIn', href: 'https://www.linkedin.com/posts/ntueee-ntueee-ntusg-ugcPost-7530470852719525888-SVZh/' },
@@ -104,12 +110,52 @@ export const awards = [
     ]
   },
   {
+    date: '2026-11',
+    title: 'PESA 2026 Certificate of Achievement',
+    organization: '11th International Conference on Power Electronics Systems and Applications (PESA)',
+    descriptionZh:
+      '在新加坡的 PESA 2026 会议上，因报告混合 PCB 耦合器等效电路参数的 AI 预测研究，获优秀口头报告证书（论文编号 SA26-2330）。',
+    description:
+      'Recognized for an excellent oral presentation of “AI-Based Prediction of Equivalent-Circuit Electrical Parameters for Hybrid PCB-Based Couplers” at PESA 2026 in Singapore (paper SA26-2330).',
+    highlight: false,
+    certificate: {
+      src: '/images/research/pesa-2026-oral-presentation.jpg',
+      alt: 'PESA 2026 Certificate of Achievement for Junxiang Yang’s oral presentation of paper SA26-2330',
+      width: 2396,
+      height: 1686
+    }
+  },
+  {
+    date: '2026-07',
+    title: 'WPTCE 2026 Student Design Competition',
+    organization: 'IEEE Wireless Power Technology Conference and Expo (WPTCE)',
+    descriptionZh:
+      '与 Kaiyuan Wang、Jiaju Qin 和 Zhen Sun 组队，凭面向免对接自主水下航行器的中继线圈增强空间无线供电项目，在加拿大哈利法克斯获学生设计竞赛第一名。',
+    description:
+      'Won first place with Kaiyuan Wang, Jiaju Qin, and Zhen Sun in Halifax, Canada, for “A Novel Relay-Coil-Enhanced Spatial Underwater Wireless Power Transfer for Docking-Free AUVs”.',
+    highlight: true,
+    badge: 'First Place',
+    certificate: {
+      src: '/images/research/wptce-2026-student-design-first-place.jpg',
+      alt: 'WPTCE 2026 Student Design Competition First Place certificate listing the NTU team',
+      width: 949,
+      height: 583
+    }
+  },
+  {
     date: '2025-08',
     title: 'Best Paper Award',
     organization: '20th IEEE Conference on Industrial Electronics & Applications (ICIEA 2025)',
+    descriptionZh: '以第一作者身份，凭紧凑型 PCB 谐振耦合器的两阶段等效串联电阻优化研究获最佳论文奖。',
     description:
       'For the paper “Two-Stage Optimization of DC Equivalent Series Resistances in Compact PCB-Based Resonant Couplers for Capacitive Power Transfer”.',
-    highlight: true
+    highlight: true,
+    certificate: {
+      src: '/images/research/iciea-2025-best-paper.jpg',
+      alt: 'ICIEA 2025 Best Paper Award certificate listing Junxiang Yang and his co-authors',
+      width: 949,
+      height: 583
+    }
   },
   {
     date: '2024-05',
