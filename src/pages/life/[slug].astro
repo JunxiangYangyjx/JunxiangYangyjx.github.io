@@ -23,11 +23,20 @@ const isMusic = category.slug === 'music';
       <MusicShowcase item={items[0]} />
     ) : (
       <>
-        <section class="site-section border-b border-line">
+        <section class="site-section section-band">
           <div class="site-container">
-            <a class="text-sm font-semibold text-accent" href={withBase('/life/')}>返回 My Life</a>
+            <a class="text-sm font-semibold text-accent hover:text-accent-strong" href={withBase('/life/')}>
+              <span data-lang="cn">返回 My Life</span>
+              <span data-lang="en">Back to My Life</span>
+            </a>
             <div class="mt-5">
-              <SectionHeader eyebrow="My Life" title={category.title} description={category.summary} />
+              <SectionHeader
+                eyebrow="My Life"
+                title={category.title}
+                titleEn={category.titleEn}
+                description={category.summary}
+                descriptionEn={category.summaryEn}
+              />
             </div>
           </div>
         </section>

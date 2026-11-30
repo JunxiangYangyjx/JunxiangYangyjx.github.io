@@ -19,7 +19,7 @@ const pageTitle = title.includes(profile.name) ? title : `${title} | ${profile.n
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-site-lang="cn">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -30,10 +30,39 @@ const pageTitle = title.includes(profile.name) ? title : `${title} | ${profile.n
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="icon" href={withBase('/favicon.ico')} />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&amp;family=Noto+Serif+SC:wght@500;600;700&amp;display=swap"
+    />
+    <script is:inline>
+      (() => {
+        let lang = 'cn';
+        try {
+          const saved =
+            window.localStorage.getItem('yjx-site-language') ||
+            window.localStorage.getItem('yjx-language-research');
+          if (saved === 'en' || saved === 'cn') lang = saved;
+        } catch {}
+        document.documentElement.dataset.siteLang = lang;
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      })();
+    </script>
     <title>{pageTitle}</title>
   </head>
   <body>
-    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-accent focus:shadow" href="#main">跳到主要内容</a>
+    <div aria-hidden="true" class="lab-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="lab-grid absolute inset-0"></div>
+      <svg class="backdrop-rings absolute -right-40 -top-60 w-[56rem]" viewBox="0 0 800 800" fill="none" stroke="currentColor">
+        {[100, 124, 152, 184, 224, 272, 328, 396].map((radius) => <circle cx="408" cy="390" r={radius} />)}
+      </svg>
+    </div>
+    <a class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-paper focus:px-4 focus:py-2 focus:text-accent focus:shadow" href="#main">
+      <span data-lang="cn">跳到主要内容</span>
+      <span data-lang="en">Skip to main content</span>
+    </a>
     <Header currentPath={Astro.url.pathname} />
     <main id="main">
       <slot />

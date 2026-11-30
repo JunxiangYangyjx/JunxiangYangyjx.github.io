@@ -1,118 +1,357 @@
 @import "tailwindcss";
 
 @theme {
+  --color-canvas: #f6f1e7;
+  --color-paper: #fbf8f2;
+  --color-soft: #ede5d8;
+  --color-line: rgba(87, 65, 42, 0.14);
+  --color-ink: #2c2620;
+  --color-muted: #6b6054;
+  --color-accent: #2f6b64;
+  --color-accent-strong: #22514b;
+  --color-warm: #b5654d;
   --font-sans: "Inter", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-  --color-ink: #182033;
-  --color-muted: #667085;
-  --color-line: #d9e0ea;
-  --color-paper: #ffffff;
-  --color-soft: #f6f8fb;
-  --color-accent: #256d85;
-  --color-accent-strong: #174c5f;
-  --color-warm: #b7791f;
+  --font-display: "Newsreader", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-mono: "JetBrains Mono", Consolas, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", monospace;
+}
+
+/* ==========================================================================
+   Finalized Theme: 日系杂志 × 胶片文艺 (Kyoto Film Editorial)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --radius-panel: 1.125rem;
+  --radius-tile: 0.875rem;
+  --radius-btn: 9999px;
+  --display-tracking: -0.02em;
+
+  --backdrop-bg:
+    radial-gradient(ellipse at 14% 6%, rgba(217, 119, 6, 0.085), transparent 48%),
+    radial-gradient(ellipse at 88% 28%, rgba(47, 107, 100, 0.095), transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(181, 101, 77, 0.075), transparent 46%),
+    #f6f1e7;
+  --grid-image: radial-gradient(rgba(87, 65, 42, 0.1) 0.75px, transparent 0.85px);
+  --grid-size: 26px 26px;
+  --grid-mask: radial-gradient(ellipse at 50% 35%, black 22%, transparent 86%);
+  --backdrop-rings-color: rgba(47, 107, 100, 0.22);
+  --backdrop-rings-opacity: 0.1;
+
+  --surface-header: rgba(246, 241, 231, 0.86);
+  --border-header: rgba(87, 65, 42, 0.12);
+  --surface-footer: #eee6d9;
+  --surface-menu: rgba(251, 248, 242, 0.96);
+  --border-menu: rgba(87, 65, 42, 0.16);
+  --shadow-menu: 0 20px 40px -16px rgba(87, 65, 42, 0.16);
+
+  --surface-panel: rgba(251, 248, 242, 0.9);
+  --shadow-panel: 0 10px 30px -20px rgba(87, 65, 42, 0.18);
+  --border-card-hover: rgba(47, 107, 100, 0.42);
+
+  --surface-tile: #f4eee3;
+  --surface-tile-hover: #fbf8f2;
+  --border-tile-hover: rgba(47, 107, 100, 0.46);
+  --accent-bar-color: #b5654d;
+  --quick-icon-bg: rgba(47, 107, 100, 0.09);
+  --quick-icon-border: rgba(47, 107, 100, 0.2);
+  --quick-icon-color: #2f6b64;
+
+  --spotlight-bg:
+    radial-gradient(ellipse at 80% 16%, rgba(47, 107, 100, 0.11), transparent 55%),
+    linear-gradient(145deg, #fdfbf6 0%, #f3ebde 100%);
+  --spotlight-dot: radial-gradient(rgba(181, 101, 77, 0.14) 0.75px, transparent 0.85px);
+  --hero-title-bg: linear-gradient(90deg, #2c2620, #2f6b64);
+  --hero-subtitle-color: #3f362d;
+  --hero-copy-color: #6b6054;
+  --portrait-ring: rgba(47, 107, 100, 0.28);
+  --portrait-shadow: 0 16px 32px -14px rgba(87, 65, 42, 0.22);
+  --portrait-corner: #b5654d;
+  --coil-opacity: 0.24;
+  --coil-filter: sepia(0.55) hue-rotate(120deg) brightness(0.7);
+
+  --btn-primary-bg: #2f6b64;
+  --btn-primary-bg-hover: #22514b;
+  --btn-primary-text: #fdfbf6;
+  --btn-primary-shadow: 0 8px 20px -10px rgba(47, 107, 100, 0.5);
+
+  --btn-secondary-bg: #fbf8f2;
+  --btn-secondary-border: rgba(87, 65, 42, 0.22);
+  --btn-secondary-text: #2c2620;
+  --btn-secondary-hover-bg: #f1e9dc;
+  --btn-secondary-hover-border: #2f6b64;
+  --btn-secondary-hover-text: #22514b;
+
+  --nav-text: #594e43;
+  --nav-hover-bg: rgba(87, 65, 42, 0.06);
+  --nav-current-bg: rgba(47, 107, 100, 0.11);
+  --nav-current-text: #22514b;
+  --nav-current-ring: rgba(47, 107, 100, 0.24);
+
+  --toggle-bg: #ede5d8;
+  --toggle-border: rgba(87, 65, 42, 0.16);
+  --toggle-active-bg: #2f6b64;
+  --toggle-active-text: #fdfbf6;
+
+  --tag-bg: #ede5d8;
+  --tag-text: #594e43;
+  --author-badge-bg: rgba(47, 107, 100, 0.1);
+  --author-badge-border: rgba(47, 107, 100, 0.34);
+  --author-badge-text: #22514b;
+
+  --award-hl-bg: linear-gradient(135deg, rgba(181, 101, 77, 0.09), #fbf8f2 62%);
+  --award-hl-border: rgba(181, 101, 77, 0.36);
+  --award-badge-bg: rgba(181, 101, 77, 0.13);
+  --award-badge-border: rgba(181, 101, 77, 0.3);
+  --award-badge-text: #9a4b35;
+
+  --photo-frame-bg: #ede5d8;
+  --photo-frame-ring: rgba(87, 65, 42, 0.12);
+  --music-hero-glow: radial-gradient(circle at 80% 35%, rgba(47, 107, 100, 0.08), transparent 65%);
+  --track-hover-bg: rgba(47, 107, 100, 0.05);
+  --selection-bg: #2f6b64;
+  --selection-text: #ffffff;
+}
+
+/* Global CN / EN language switching (zero-flash CSS-driven) */
+html[data-site-lang="cn"] [data-lang="en"],
+html[data-site-lang="en"] [data-lang="cn"] {
+  display: none !important;
 }
 
 @layer base {
   html {
+    background: var(--color-canvas);
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    margin: 0;
-    min-width: 320px;
-    background: #ffffff;
-    color: #182033;
-    font-family: var(--font-sans);
+    @apply isolate flex min-h-dvh min-w-80 flex-col bg-canvas font-sans text-ink antialiased;
   }
-
-  a {
-    color: inherit;
-    text-decoration: none;
+  main { flex: 1; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  :where(a, button, summary):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
-
-  ::selection {
-    background: #d5edf4;
-    color: #102a36;
-  }
+  :where(button, summary) { cursor: pointer; }
+  ::selection { background: var(--selection-bg); color: var(--selection-text); }
 }
 
 @layer components {
-  .site-container {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  .lab-backdrop { background: var(--backdrop-bg); }
+  .lab-grid {
+    background-image: var(--grid-image);
+    background-size: var(--grid-size);
+    mask-image: var(--grid-mask);
+  }
+  .backdrop-rings {
+    color: var(--backdrop-rings-color);
+    opacity: var(--backdrop-rings-opacity);
   }
 
-  .site-section {
-    @apply py-14 sm:py-18;
+  .site-header {
+    background: var(--surface-header);
+    border-bottom: 1px solid var(--border-header);
+    backdrop-filter: blur(20px);
   }
 
+  .site-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .site-section { @apply py-12 sm:py-16; }
+  .section-band { @apply border-b border-line bg-paper/45; }
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-widest text-accent;
+    @apply inline-flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent-strong;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-5 bg-accent;
   }
 
-  .btn-primary {
-    @apply inline-flex items-center justify-center rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-strong focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+  .glass-panel, .home-panel, .card, .publication-card {
+    @apply min-w-0 border border-line;
+    border-radius: var(--radius-panel);
+    background: var(--surface-panel);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-panel);
+  }
+  .home-panel { @apply p-5 sm:p-7; }
+  .card, .publication-card { @apply p-5 transition-colors sm:p-6; }
+  .card:hover { border-color: var(--border-card-hover); }
+  .publication-card {
+    border-left: 2px solid var(--color-accent);
   }
 
-  .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-md border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-accent hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2;
+  .award-card {
+    @apply border border-line bg-paper/75 p-4;
+    border-radius: var(--radius-tile);
+  }
+  .award-card-highlight {
+    background: var(--award-hl-bg);
+    border-color: var(--award-hl-border);
+  }
+  .award-badge {
+    @apply rounded-full px-2.5 py-1 font-mono text-xs font-semibold;
+    background: var(--award-badge-bg);
+    border: 1px solid var(--award-badge-border);
+    color: var(--award-badge-text);
   }
 
-  .card {
-    @apply rounded-lg border border-line bg-white p-5 shadow-sm;
+  .tag, .author-badge {
+    @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-xs font-medium;
+    background: var(--tag-bg);
+    color: var(--tag-text);
   }
-
-  .muted {
-    @apply text-muted;
+  .author-badge {
+    background: var(--author-badge-bg);
+    border-color: var(--author-badge-border);
+    color: var(--author-badge-text);
   }
-
-  .language-toggle {
-    @apply inline-flex rounded-md border border-line bg-white p-1 shadow-sm;
+  .specimen-plate {
+    @apply bg-white/95 p-2.5 shadow-inner;
+    border-radius: var(--radius-tile);
+    border: 1px solid var(--color-line);
   }
-
-  .language-toggle button {
-    @apply rounded px-3 py-1.5 text-xs font-semibold text-muted transition hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1;
-  }
-
-  .language-toggle button[data-active="true"] {
-    @apply bg-accent text-white hover:text-white;
-  }
-
-  .home-surface {
-    background: #ffffff;
-    color: #182033;
-  }
-
-  .home-panel {
-    @apply rounded-lg border p-5 shadow-sm;
-    border-color: #d9e0ea;
-    background: #ffffff;
-  }
-
-  .home-panel-soft {
-    @apply rounded-lg border p-4;
-    border-color: #d9e0ea;
-    background: #f6f8fb;
-  }
-
-  .home-muted {
-    color: #667085;
+  .photo-frame {
+    @apply block overflow-hidden;
+    border-radius: var(--radius-tile);
+    background: var(--photo-frame-bg);
+    box-shadow: 0 0 0 1px var(--photo-frame-ring);
   }
 
   .home-link-card {
-    @apply rounded-lg border p-4 transition;
-    border-color: #d9e0ea;
-    background: #ffffff;
+    @apply relative min-w-0 border border-line p-4 transition duration-200;
+    border-radius: var(--radius-tile);
+    background: var(--surface-tile);
   }
-
   .home-link-card:hover {
-    border-color: #256d85;
-    background: #f6f8fb;
+    @apply -translate-y-0.5;
+    border-color: var(--border-tile-hover);
+    background: var(--surface-tile-hover);
+  }
+  .home-link-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
-  .home-search {
-    @apply rounded-lg border px-5 py-4 text-sm;
-    border-color: #d9e0ea;
-    background: #ffffff;
-    color: #667085;
+  .btn-primary, .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold transition;
+    border-radius: var(--radius-btn);
   }
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    box-shadow: var(--btn-primary-shadow);
+  }
+  .btn-primary:hover {
+    background: var(--btn-primary-bg-hover);
+  }
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--btn-secondary-border);
+    color: var(--btn-secondary-text);
+    backdrop-filter: blur(12px);
+  }
+  .btn-secondary:hover {
+    background: var(--btn-secondary-hover-bg);
+    border-color: var(--btn-secondary-hover-border);
+    color: var(--btn-secondary-hover-text);
+  }
+
+  .language-toggle {
+    @apply inline-flex w-fit shrink-0 items-center rounded-full p-0.5;
+    background: var(--toggle-bg);
+    border: 1px solid var(--toggle-border);
+  }
+  .language-toggle button {
+    @apply rounded-full px-2.5 py-1 font-mono text-xs font-semibold text-muted transition hover:text-accent;
+  }
+  .language-toggle button[data-active="true"] {
+    background: var(--toggle-active-bg);
+    color: var(--toggle-active-text);
+  }
+
+  .nav-pill {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition hover:text-ink;
+    color: var(--nav-text);
+  }
+  .nav-pill:hover { background: var(--nav-hover-bg); }
+  .nav-current {
+    background: var(--nav-current-bg);
+    color: var(--nav-current-text);
+    box-shadow: 0 0 0 1px var(--nav-current-ring);
+  }
+  .nav-menu {
+    @apply p-2 backdrop-blur-xl;
+    border-radius: var(--radius-panel);
+    background: var(--surface-menu);
+    border: 1px solid var(--border-menu);
+    box-shadow: var(--shadow-menu);
+  }
+  .menu-link {
+    @apply block rounded-lg px-3 py-2 text-sm transition;
+    color: var(--nav-text);
+  }
+  .menu-link:hover {
+    background: var(--nav-current-bg);
+    color: var(--nav-current-text);
+  }
+
+  .resonance-dot {
+    @apply inline-block size-2 shrink-0 rounded-full;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 14%, transparent), 0 0 12px color-mix(in srgb, var(--color-accent) 55%, transparent);
+  }
+  .brand-mark {
+    @apply relative grid size-9 shrink-0 place-items-center overflow-hidden;
+    border-radius: var(--radius-tile);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+  .brand-mark::before, .brand-mark::after {
+    content: "";
+    @apply absolute h-3 w-6 -rotate-45 rounded-[50%];
+    border: 1px solid color-mix(in srgb, var(--color-accent) 65%, transparent);
+  }
+  .brand-mark::after { @apply rotate-45; }
+
+  .site-footer {
+    @apply relative backdrop-blur-md;
+    border-top: 1px solid var(--border-header);
+    background: var(--surface-footer);
+  }
+  .site-footer::before {
+    content: "";
+    @apply absolute inset-x-0 top-0 h-px;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-accent) 32%, transparent), transparent);
+  }
+  .site-footer a { @apply w-fit transition-colors hover:text-accent; }
+
+  .music-hero-band {
+    background-image: var(--music-hero-glow);
+  }
+  .music-tag-btn {
+    @apply rounded-full border border-line px-3 py-1.5 font-mono text-sm font-semibold transition;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+  }
+  .music-tag-btn:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .music-tag-btn[aria-pressed="true"] {
+    background: var(--toggle-active-bg);
+    border-color: var(--toggle-active-bg);
+    color: var(--toggle-active-text);
+  }
+  .track-row:hover {
+    background: var(--track-hover-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .home-link-card:hover, .group:hover .tile-arrow, .photo-frame:hover img { transform: none; scale: 1; translate: none; }
 }

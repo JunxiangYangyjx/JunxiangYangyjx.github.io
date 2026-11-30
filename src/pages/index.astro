@@ -7,116 +7,271 @@ import { withBase } from '../utils/links';
 const entryCards = [
   {
     title: 'Study & Research',
-    summary: '研究方向、项目经历、论文、奖项与 CV。',
+    summaryZh: '研究方向、项目经历、论文、奖项与 CV。',
+    summaryEn: 'Research interests, projects, publications, awards, and CV.',
     href: '/research/'
   },
   {
     title: 'Projects',
-    summary: '代表项目与研究工作。',
+    summaryZh: '代表项目与研究工作。',
+    summaryEn: 'Selected research and engineering projects.',
     href: '/research/projects/'
   },
   {
     title: 'Publications',
-    summary: '期刊与会议论文列表。',
+    summaryZh: '期刊与会议论文列表。',
+    summaryEn: 'Journal articles and conference proceedings.',
     href: '/research/publications/'
   },
   {
     title: 'My Life',
-    summary: '音乐、照片墙、游戏、软件和动漫等生活内容。',
+    summaryZh: '音乐、照片墙、游戏、软件和动漫等生活内容。',
+    summaryEn: 'Music, photo gallery, games, software, and anime.',
     href: '/life/'
   }
 ];
 
+const quickLinks = [
+  {
+    title: 'Projects',
+    descriptionZh: '查看研究项目与工程经历。',
+    descriptionEn: 'Explore research and engineering projects.',
+    href: '/research/projects/',
+    icon: 'M3 7h6l2 2h10v10H3z M3 7V5h7l2 2h7v2'
+  },
+  {
+    title: 'Publications',
+    descriptionZh: '查看论文、会议论文与 DOI 链接。',
+    descriptionEn: 'Browse journal papers, conferences, and DOIs.',
+    href: '/research/publications/',
+    icon: 'M4 5q4-1 8 2 4-3 8-2v13q-4-1-8 2-4-3-8-2z M12 7v13'
+  },
+  {
+    title: 'CV',
+    descriptionZh: '下载最新简历。',
+    descriptionEn: 'Download the latest Curriculum Vitae.',
+    href: profile.cvUrl,
+    icon: 'M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h5'
+  }
+];
+const contacts = [
+  { label: 'Email', href: `mailto:${profile.email}`, display: profile.email },
+  ...profile.links.map((link) => ({ ...link, display: link.href }))
+];
 ---
 
 <BaseLayout title={`${profile.name} | Home`} description="个人学术、项目与生活展示网站首页。">
-  <section class="home-surface min-h-[calc(100vh-4rem)] border-b border-line py-10 sm:py-14">
-    <div class="site-container">
-      <div class="mx-auto max-w-3xl">
-        <div class="home-search">Junxiang Yang / Study & Research / My Life</div>
-      </div>
+  <div class="site-container pb-14 pt-6 sm:pb-20 sm:pt-8">
+    <div class="mb-5 flex items-center gap-4">
+      <p class="status-pill flex items-center gap-3 rounded-full border border-line bg-paper/80 px-3.5 py-2 font-mono text-[10px] text-muted sm:text-xs">
+        <span class="resonance-dot size-1.5" aria-hidden="true"></span>Junxiang Yang / Study & Research / My Life
+      </p>
+      <span class="status-rule h-px grow" aria-hidden="true"></span>
+    </div>
 
-      <div class="mt-10 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-        <article class="home-panel">
-          <div class="flex flex-col gap-6 sm:flex-row">
-            <img class="h-28 w-28 shrink-0 rounded-lg border border-[#7dd3fc]/40 object-cover object-top shadow-sm" src={withBase(profile.avatar)} alt={`${profile.name} portrait`} />
-            <div class="min-w-0 grow">
-              <p class="text-sm font-semibold uppercase tracking-widest text-accent">Personal Website</p>
-              <h1 class="mt-4 text-4xl font-semibold text-ink sm:text-5xl">{profile.name}</h1>
-              <p class="mt-4 text-lg font-semibold leading-8 text-ink">个人网站入口</p>
-              <p class="mt-3 leading-8 home-muted">这里作为导航首页，具体研究、项目、论文和 CV 请进入 Study & Research 查看。</p>
-            </div>
-          </div>
-
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a class="btn-primary" href={withBase('/research/')}>Study & Research</a>
+    <div class="grid gap-5 lg:grid-cols-[1.28fr_0.72fr]">
+      <article class="home-panel spotlight relative isolate overflow-hidden p-6 sm:p-8">
+        <svg aria-hidden="true" class="coil-art" viewBox="0 0 400 300" fill="none">
+          <defs>
+            <pattern id="perforations" width="11" height="11" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r=".9" fill="#8bdce9" opacity=".3" />
+            </pattern>
+            <linearGradient id="laminate" x2=".9" y2="1" gradientUnits="objectBoundingBox">
+              <stop stop-color="#296b84" /><stop offset=".55" stop-color="#10394d" /><stop offset="1" stop-color="#164d67" />
+            </linearGradient>
+          </defs>
+          <g stroke="#76d6f4" stroke-width=".8" opacity=".45">
+            <path d="M14 161h44l42-22h24 M285 84l39-20h63 M268 216l46 22h60" />
+            <circle cx="12" cy="161" r="2" /><circle cx="390" cy="64" r="2" /><circle cx="377" cy="238" r="2" />
+            <path d="M64 200l128 65 137-72 M189 30v237" stroke-dasharray="3 5" />
+          </g>
+          {[182, 129].map((height, layer) => (
+            <g transform={`matrix(.98 .49 -.90 .5 191 ${height})`}>
+              <rect x="-76" y="-76" width="152" height="152" rx="9" fill="#082534" stroke="#52adca" transform="translate(4 4)" />
+              <rect x="-76" y="-76" width="152" height="152" rx="9" fill="url(#laminate)" stroke="#9be9ff" />
+              <rect x="-73" y="-73" width="146" height="146" rx="8" fill="url(#perforations)" />
+              {[58, 52, 46, 40, 34, 28, 22].map((radius) => (
+                <rect x={-radius} y={-radius} width={2 * radius} height={2 * radius} rx={radius * .67}
+                  stroke={layer ? '#88e4fb' : '#50b1d0'} stroke-width="1.8" />
+              ))}
+              {[-65, 65].flatMap((x) => [-65, 65].map((y) => <circle cx={x} cy={y} r="3.3" fill="#102535" stroke="#e5bb78" stroke-width="2" />))}
+              <path d="M0-23v-20l8-8v-26 M6-23v-16l16-16v-22" stroke="#f5d092" stroke-width="1.7" />
+            </g>
+          ))}
+          <g stroke="#9ae2ef" stroke-dasharray="2 4" opacity=".48">
+            <path d="M69 129v53 M313 129v53 M197 194v52" />
+          </g>
+        </svg>
+        <div class="portrait-frame relative w-fit p-1.5">
+          <img class="hero-portrait h-32 w-32 rounded-2xl object-cover object-top sm:h-36 sm:w-36" src={withBase(profile.avatar)} alt={`${profile.name} portrait`} />
+        </div>
+        <div class="relative mt-5">
+          <p class="eyebrow">Personal Website</p>
+          <h1 class="hero-title mt-1 w-fit bg-clip-text font-display text-[clamp(2.5rem,5vw,4.4rem)] pb-[0.06em] font-bold leading-[1.14] text-transparent">{profile.name}</h1>
+          <p class="hero-subtitle mt-3 text-lg font-semibold">
+            <span data-lang="cn">个人网站入口</span>
+            <span data-lang="en">Personal Portal</span>
+          </p>
+          <p data-lang="cn" class="hero-copy mt-2 max-w-xl text-sm leading-7">这里作为导航首页，具体研究、项目、论文和 CV 请进入 Study & Research 查看。</p>
+          <p data-lang="en" class="hero-copy mt-2 max-w-xl text-sm leading-7">This serves as the navigation hub. Visit Study & Research for my research, projects, publications, and CV.</p>
+          <div class="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+            <a class="btn-primary col-span-2" href={withBase('/research/')}>Study & Research <span aria-hidden="true">→</span></a>
             <a class="btn-secondary" href={withBase('/life/')}>My Life</a>
             <a class="btn-secondary" href={`mailto:${profile.email}`}>Email</a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <aside class="home-panel">
-          <p class="text-xs font-semibold uppercase tracking-widest text-accent">Quick Access</p>
-          <h2 class="mt-2 text-2xl font-semibold text-ink">常用入口</h2>
-          <div class="mt-5 grid gap-3">
-            <a class="home-link-card" href={withBase('/research/projects/')}>
-              <p class="font-semibold text-ink">Projects</p>
-              <p class="mt-2 text-sm home-muted">查看研究项目与工程经历。</p>
+      <aside class="home-panel flex flex-col">
+        <p class="eyebrow">Quick Access</p>
+        <h2 class="panel-title">
+          <span data-lang="cn">常用入口</span>
+          <span data-lang="en">Quick Access</span>
+        </h2>
+        <div class="mt-6 grid grow auto-rows-fr gap-3">
+          {quickLinks.map((link, index) => (
+            <a class="home-link-card group flex items-center gap-3.5" href={withBase(link.href)}>
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d={link.icon} /></svg>
+              </span>
+              <div class="min-w-0 grow">
+                <p class="font-display text-lg font-semibold">{link.title}</p>
+                <p data-lang="cn" class="mt-1 text-sm leading-6 text-muted">{link.descriptionZh}</p>
+                <p data-lang="en" class="mt-1 text-sm leading-6 text-muted">{link.descriptionEn}</p>
+              </div>
+              <div class="flex shrink-0 flex-col items-end gap-1.5" aria-hidden="true">
+                <span class="font-mono text-[10px] text-muted">{String(index + 1).padStart(2, '0')}</span>
+                <span class="tile-arrow">↗</span>
+              </div>
             </a>
-            <a class="home-link-card" href={withBase('/research/publications/')}>
-              <p class="font-semibold text-ink">Publications</p>
-              <p class="mt-2 text-sm home-muted">查看论文、会议论文与 DOI 链接。</p>
-            </a>
-            <a class="home-link-card" href={withBase(profile.cvUrl)}>
-              <p class="font-semibold text-ink">CV</p>
-              <p class="mt-2 text-sm home-muted">下载最新简历。</p>
-            </a>
-          </div>
-        </aside>
-      </div>
-
-      <div class="mt-6 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-        <section class="home-panel">
-          <div class="flex items-center justify-between gap-4">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-widest text-accent">Pages</p>
-              <h2 class="mt-2 text-2xl font-semibold text-ink">栏目入口</h2>
-            </div>
-            <a class="text-sm font-semibold text-accent" href={withBase('/life/')}>My Life</a>
-          </div>
-          <div class="mt-5 grid gap-3 sm:grid-cols-2">
-            {entryCards.map((item) => (
-              <a class="home-link-card" href={withBase(item.href)}>
-                <p class="font-semibold text-ink">{item.title}</p>
-                <p class="mt-2 text-sm home-muted">{item.summary}</p>
-              </a>
-            ))}
-            {lifeCategories.map((category) => (
-              <a class="home-link-card" href={withBase(`/life/${category.slug}/`)}>
-                <p class="font-semibold text-ink">{category.title}</p>
-                <p class="mt-2 text-sm home-muted">{category.summary}</p>
-              </a>
-            ))}
-          </div>
-        </section>
-
-        <section class="home-panel">
-          <p class="text-xs font-semibold uppercase tracking-widest text-accent">Contact</p>
-          <h2 class="mt-2 text-2xl font-semibold text-ink">联系方式</h2>
-          <div class="mt-5 grid gap-3">
-            <a class="home-link-card" href={`mailto:${profile.email}`}>
-              <p class="font-semibold text-ink">Email</p>
-              <p class="mt-2 text-sm home-muted">{profile.email}</p>
-            </a>
-            {profile.links.map((link) => (
-              <a class="home-link-card" href={link.href}>
-                <p class="font-semibold text-ink">{link.label}</p>
-                <p class="mt-2 text-sm home-muted break-all">{link.href}</p>
-              </a>
-            ))}
-          </div>
-        </section>
-      </div>
+          ))}
+        </div>
+      </aside>
     </div>
-  </section>
+
+    <div class="mt-5 grid items-start gap-5 lg:grid-cols-[1.32fr_0.68fr]">
+      <section class="home-panel">
+        <div class="flex items-end justify-between gap-4">
+          <div>
+            <p class="eyebrow">Pages</p>
+            <h2 class="panel-title">
+              <span data-lang="cn">栏目入口</span>
+              <span data-lang="en">Pages</span>
+            </h2>
+          </div>
+          <a class="text-sm font-semibold text-accent-strong hover:text-accent" href={withBase('/life/')}>My Life <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          {entryCards.map((item) => (
+            <a class="home-link-card core-tile group" href={withBase(item.href)}>
+              <div class="tile-heading"><h3>{item.title}</h3><span class="tile-arrow" aria-hidden="true">↗</span></div>
+              <p data-lang="cn" class="tile-summary">{item.summaryZh}</p>
+              <p data-lang="en" class="tile-summary">{item.summaryEn}</p>
+            </a>
+          ))}
+        </div>
+        <div class="mt-5 grid gap-3 border-t border-line pt-5 sm:grid-cols-2 xl:grid-cols-3">
+          {lifeCategories.map((category) => (
+            <a class="home-link-card group" href={withBase(`/life/${category.slug}/`)}>
+              <div class="tile-heading">
+                <span class="tag">
+                  <span data-lang="cn">{category.accent}</span>
+                  <span data-lang="en">{category.accentEn}</span>
+                </span>
+                <span class="tile-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="mt-3 font-semibold">
+                <span data-lang="cn">{category.title}</span>
+                <span data-lang="en">{category.titleEn}</span>
+              </h3>
+              <p data-lang="cn" class="tile-summary">{category.summary}</p>
+              <p data-lang="en" class="tile-summary">{category.summaryEn}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+      <section class="home-panel">
+        <p class="eyebrow">Contact</p>
+        <h2 class="panel-title">
+          <span data-lang="cn">联系方式</span>
+          <span data-lang="en">Contact</span>
+        </h2>
+        <div class="mt-6 grid gap-2.5">
+          {contacts.map((link) => (
+            <a class="home-link-card group" href={link.href}>
+              <div class="tile-heading"><h3>{link.label}</h3><span class="tile-arrow" aria-hidden="true">↗</span></div>
+              <p class="mt-1.5 font-mono text-xs leading-5 break-all text-muted">{link.display}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  @reference "../styles/global.css";
+
+  .status-rule {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 26%, transparent), transparent);
+  }
+  .spotlight {
+    background: var(--spotlight-bg);
+  }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--spotlight-dot);
+    background-size: 12px 12px;
+    mask-image: linear-gradient(220deg, black, transparent 62%);
+  }
+  .coil-art {
+    position: absolute;
+    pointer-events: none;
+    top: -1.5rem;
+    right: -2%;
+    width: 56%;
+    max-height: 17rem;
+    opacity: var(--coil-opacity);
+    filter: var(--coil-filter);
+  }
+  .hero-portrait {
+    box-shadow: 0 0 0 1px var(--portrait-ring), var(--portrait-shadow);
+  }
+  .hero-title {
+    background-image: var(--hero-title-bg);
+    letter-spacing: var(--display-tracking);
+  }
+  .hero-subtitle { color: var(--hero-subtitle-color); }
+  .hero-copy { color: var(--hero-copy-color); }
+  .portrait-frame::before, .portrait-frame::after {
+    content: "";
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border-color: var(--portrait-corner);
+  }
+  .portrait-frame::before { top: 0; left: 0; border-width: 1px 0 0 1px; border-top-left-radius: .4rem; }
+  .portrait-frame::after { right: 0; bottom: 0; border-width: 0 1px 1px 0; border-bottom-right-radius: .4rem; }
+  .panel-title { @apply mt-2 text-2xl font-semibold tracking-tight; }
+  .quick-icon {
+    @apply grid size-10 shrink-0 place-items-center;
+    border-radius: var(--radius-tile);
+    border: 1px solid var(--quick-icon-border);
+    background: var(--quick-icon-bg);
+    color: var(--quick-icon-color);
+  }
+  .tile-heading { @apply flex items-center justify-between gap-2 font-display font-semibold; }
+  .tile-arrow { @apply text-base leading-none text-accent-strong transition-transform group-hover:translate-x-0.5; }
+  .tile-summary { @apply mt-2 text-sm leading-6 text-muted; }
+  .core-tile::before {
+    content: "";
+    @apply absolute top-4 left-0 h-4 w-0.5 rounded-r;
+    background: var(--accent-bar-color);
+  }
+  @media (max-width: 39.99rem) {
+    .coil-art { top: .5rem; right: -4%; width: 57%; }
+  }
+</style>

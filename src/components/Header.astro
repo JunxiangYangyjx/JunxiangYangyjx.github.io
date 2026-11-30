@@ -1,4 +1,5 @@
 ---
+import LanguageToggle from './LanguageToggle.astro';
 import { profile } from '../data/profile';
 import { withBase, withoutBase } from '../utils/links';
 
@@ -10,59 +11,85 @@ const currentPath = withoutBase(Astro.props.currentPath ?? '/');
 const isActive = (path: string) => currentPath === path || (path !== '/' && currentPath.startsWith(path));
 
 const researchItems = [
-  { label: 'Overview', href: '/research/' },
-  { label: 'Projects', href: '/research/projects/' },
-  { label: 'Publications', href: '/research/publications/' },
-  { label: 'Awards', href: '/research/#awards' },
-  { label: 'CV', href: '/research/cv/' }
+  { labelZh: 'Overview', labelEn: 'Overview', href: '/research/' },
+  { labelZh: 'Projects', labelEn: 'Projects', href: '/research/projects/' },
+  { labelZh: 'Publications', labelEn: 'Publications', href: '/research/publications/' },
+  { labelZh: 'Awards', labelEn: 'Awards', href: '/research/#awards' },
+  { labelZh: 'CV', labelEn: 'CV', href: '/research/cv/' }
 ];
 
 const lifeItems = [
-  { label: '音乐', href: '/life/music/' },
-  { label: '照片墙', href: '/life/gallery/' },
-  { label: 'With her', href: '/life/with-her/' },
-  { label: '游戏', href: '/life/games/' },
-  { label: '软件', href: '/life/software/' },
-  { label: '动漫', href: '/life/anime/' }
+  { labelZh: '音乐', labelEn: 'Music', href: '/life/music/' },
+  { labelZh: '照片墙', labelEn: 'Gallery', href: '/life/gallery/' },
+  { labelZh: 'With her', labelEn: 'With her', href: '/life/with-her/' },
+  { labelZh: '游戏', labelEn: 'Games', href: '/life/games/' },
+  { labelZh: '软件', labelEn: 'Software', href: '/life/software/' },
+  { labelZh: '动漫', labelEn: 'Anime', href: '/life/anime/' }
 ];
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
+<header class="site-header sticky top-0 z-40">
   <div class="site-container flex min-h-16 items-center justify-between gap-4">
-    <a class="text-base font-semibold text-ink" href={withBase('/')}>{profile.name}</a>
+    <a class="inline-flex items-center gap-3 font-display text-lg font-bold tracking-tight" href={withBase('/')}>
+      <span class="brand-mark" aria-hidden="true"><i class="resonance-dot size-1.5"></i></span>
+      {profile.name}
+    </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
-      <a class:list={['rounded-md px-3 py-2 text-sm font-semibold hover:text-accent', isActive('/') && 'text-accent']} href={withBase('/')}>Home</a>
+    <div class="hidden items-center gap-2 md:flex">
+      <nav class="flex items-center gap-2" aria-label="Primary navigation">
+        <a class:list={['nav-pill', isActive('/') && 'nav-current']} href={withBase('/')}>Home</a>
 
-      <div class="group relative">
-        <a class:list={['rounded-md px-3 py-2 text-sm font-semibold hover:text-accent', isActive('/research/') && 'text-accent']} href={withBase('/research/')}>Study & Research</a>
-        <div class="invisible absolute left-0 top-full w-52 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-          <div class="rounded-lg border border-line bg-white p-2 shadow-lg">
-            {researchItems.map((item) => <a class="block rounded-md px-3 py-2 text-sm text-muted hover:bg-soft hover:text-accent" href={withBase(item.href)}>{item.label}</a>)}
+        <div class="group relative">
+          <a class:list={['nav-pill', isActive('/research/') && 'nav-current']} href={withBase('/research/')}>
+            Study & Research<span class="size-1.5 -translate-y-px rotate-45 border-r border-b" aria-hidden="true"></span>
+          </a>
+          <div class="invisible absolute left-0 top-full w-52 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            <div class="nav-menu">
+              {researchItems.map((item) => (
+                <a class="menu-link" href={withBase(item.href)}>{item.labelZh}</a>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="group relative">
-        <a class:list={['rounded-md px-3 py-2 text-sm font-semibold hover:text-accent', isActive('/life/') && 'text-accent']} href={withBase('/life/')}>My Life</a>
-        <div class="invisible absolute left-0 top-full w-44 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-          <div class="rounded-lg border border-line bg-white p-2 shadow-lg">
-            {lifeItems.map((item) => <a class="block rounded-md px-3 py-2 text-sm text-muted hover:bg-soft hover:text-accent" href={withBase(item.href)}>{item.label}</a>)}
+        <div class="group relative">
+          <a class:list={['nav-pill', isActive('/life/') && 'nav-current']} href={withBase('/life/')}>
+            My Life<span class="size-1.5 -translate-y-px rotate-45 border-r border-b" aria-hidden="true"></span>
+          </a>
+          <div class="invisible absolute right-0 top-full w-44 pt-3 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+            <div class="nav-menu">
+              {lifeItems.map((item) => (
+                <a class="menu-link" href={withBase(item.href)}>
+                  <span data-lang="cn">{item.labelZh}</span>
+                  <span data-lang="en">{item.labelEn}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
-
-    <details class="relative md:hidden" data-mobile-menu>
-      <summary class="list-none rounded-md border border-line px-3 py-2 text-sm font-semibold text-ink">Menu</summary>
-      <nav class="absolute right-0 top-12 max-h-[calc(100dvh-5rem)] w-72 overflow-y-auto rounded-lg border border-line bg-white p-4 shadow-lg" aria-label="Mobile navigation">
-        <a class="block rounded-md px-3 py-2 font-semibold text-ink hover:bg-soft" href={withBase('/')}>Home</a>
-        <p class="mt-3 px-3 text-xs font-semibold uppercase tracking-widest text-muted">Study & Research</p>
-        {researchItems.map((item) => <a class="block rounded-md px-3 py-2 text-sm text-muted hover:bg-soft hover:text-accent" href={withBase(item.href)}>{item.label}</a>)}
-        <p class="mt-3 px-3 text-xs font-semibold uppercase tracking-widest text-muted">My Life</p>
-        {lifeItems.map((item) => <a class="block rounded-md px-3 py-2 text-sm text-muted hover:bg-soft hover:text-accent" href={withBase(item.href)}>{item.label}</a>)}
       </nav>
-    </details>
+
+      <LanguageToggle class="ml-1" />
+    </div>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <LanguageToggle />
+      <details class="relative" data-mobile-menu>
+        <summary class="btn-secondary list-none px-3 py-1.5 text-xs">Menu</summary>
+        <nav class="nav-menu absolute right-0 top-12 max-h-[calc(100dvh-5rem)] w-72 max-w-[calc(100vw-2.5rem)] overflow-y-auto" aria-label="Mobile navigation">
+          <a class="menu-link font-semibold" href={withBase('/')}>Home</a>
+          <p class="mt-3 px-3 font-mono text-xs font-semibold uppercase tracking-widest text-accent-strong">Study & Research</p>
+          {researchItems.map((item) => <a class="menu-link" href={withBase(item.href)}>{item.labelZh}</a>)}
+          <p class="mt-3 px-3 font-mono text-xs font-semibold uppercase tracking-widest text-accent-strong">My Life</p>
+          {lifeItems.map((item) => (
+            <a class="menu-link" href={withBase(item.href)}>
+              <span data-lang="cn">{item.labelZh}</span>
+              <span data-lang="en">{item.labelEn}</span>
+            </a>
+          ))}
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 

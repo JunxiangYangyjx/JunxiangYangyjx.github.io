@@ -1,74 +1,60 @@
 ---
 interface Props {
-  scope: string;
   label?: string;
   class?: string;
 }
 
-const { scope, label = '语言切换' } = Astro.props;
+const { label = '语言切换 / Language switch' } = Astro.props;
 ---
 
 <div class:list={['language-toggle', Astro.props.class]} role="group" aria-label={label}>
-  <button type="button" data-lang-button={scope} data-lang-value="cn" aria-pressed="true">CN</button>
-  <button type="button" data-lang-button={scope} data-lang-value="en" aria-pressed="false">EN</button>
+  <button type="button" data-lang-button data-lang-value="cn" aria-pressed="true" data-active="true">CN</button>
+  <button type="button" data-lang-button data-lang-value="en" aria-pressed="false" data-active="false">EN</button>
 </div>
 
 <script is:inline>
-  if (!window.__yjxLanguageToggleReady) {
-    window.__yjxLanguageToggleReady = true;
+  if (!window.__yjxGlobalLangReady) {
+    window.__yjxGlobalLangReady = true;
 
-    const storageKey = (scope) => `yjx-language-${scope}`;
+    const STORAGE_KEY = 'yjx-site-language';
 
-    const applyLanguage = (scope, language) => {
+    const applySiteLanguage = (language) => {
       const normalized = language === 'en' ? 'en' : 'cn';
+      document.documentElement.dataset.siteLang = normalized;
+      document.documentElement.lang = normalized === 'en' ? 'en' : 'zh-CN';
 
-      document.querySelectorAll(`[data-lang-panel="${scope}"]`).forEach((panel) => {
-        panel.hidden = panel.getAttribute('data-lang') !== normalized;
-      });
-
-      document.querySelectorAll(`[data-lang-button="${scope}"]`).forEach((button) => {
+      document.querySelectorAll('[data-lang-button]').forEach((button) => {
         const active = button.getAttribute('data-lang-value') === normalized;
         button.dataset.active = String(active);
         button.setAttribute('aria-pressed', String(active));
       });
 
       try {
-        window.localStorage.setItem(storageKey(scope), normalized);
+        window.localStorage.setItem(STORAGE_KEY, normalized);
       } catch {
-        // localStorage can be unavailable in privacy-restricted contexts.
+        // Ignore storage errors in restricted browsing contexts.
       }
     };
 
-    const initLanguageToggles = () => {
-      const buttons = Array.from(document.querySelectorAll('[data-lang-button]'));
-      const scopes = new Set(buttons.map((button) => button.getAttribute('data-lang-button')).filter(Boolean));
+    const initGlobalLanguage = () => {
+      const current = document.documentElement.dataset.siteLang === 'en' ? 'en' : 'cn';
+      applySiteLanguage(current);
 
-      scopes.forEach((scope) => {
-        let saved = 'cn';
-        try {
-          saved = window.localStorage.getItem(storageKey(scope)) || 'cn';
-        } catch {
-          saved = 'cn';
-        }
-        applyLanguage(scope, saved);
-      });
-
-      buttons.forEach((button) => {
+      document.querySelectorAll('[data-lang-button]').forEach((button) => {
         if (button.dataset.bound === 'true') return;
         button.dataset.bound = 'true';
         button.addEventListener('click', () => {
-          const scope = button.getAttribute('data-lang-button');
           const language = button.getAttribute('data-lang-value') || 'cn';
-          if (scope) applyLanguage(scope, language);
+          applySiteLanguage(language);
         });
       });
     };
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initLanguageToggles);
+      document.addEventListener('DOMContentLoaded', initGlobalLanguage);
     } else {
-      initLanguageToggles();
+      initGlobalLanguage();
     }
-    document.addEventListener('astro:page-load', initLanguageToggles);
+    document.addEventListener('astro:page-load', initGlobalLanguage);
   }
 </script>

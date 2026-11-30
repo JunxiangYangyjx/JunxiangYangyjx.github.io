@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import LanguageToggle from '../../../components/LanguageToggle.astro';
 import { profile } from '../../../data/profile';
 import { withBase } from '../../../utils/links';
 ---
@@ -8,23 +7,25 @@ import { withBase } from '../../../utils/links';
 <BaseLayout title="CV" description="个人 CV 下载页。">
   <section class="site-section">
     <div class="site-container max-w-3xl">
-      <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+      <div class="glass-panel p-6 sm:p-8">
         <div>
           <p class="eyebrow">CV</p>
           <h1 class="mt-4 text-4xl font-semibold text-ink">Curriculum Vitae</h1>
         </div>
-        <LanguageToggle scope="research" />
-      </div>
 
-      <div data-lang-panel="research" data-lang="cn" class="mt-8">
-        <p class="text-lg leading-8 text-muted">这里提供我的最新 CV 下载入口，内容包括教育经历、研究方向、项目经历、论文与奖项等信息。</p>
-      </div>
-      <div data-lang-panel="research" data-lang="en" hidden class="mt-8">
-        <p class="text-lg leading-8 text-muted">This page provides my latest CV, including education, research interests, projects, publications, and awards.</p>
-      </div>
+        <div data-lang="cn" class="mt-8">
+          <p class="text-lg leading-8 text-muted">这里提供我的最新 CV 下载入口，内容包括教育经历、研究方向、项目经历、论文与奖项等信息。</p>
+        </div>
+        <div data-lang="en" class="mt-8">
+          <p class="text-lg leading-8 text-muted">This page provides my latest CV, including education, research interests, projects, publications, and awards.</p>
+        </div>
 
-      <div class="mt-8">
-        <a class="btn-primary" href={withBase(profile.cvUrl)}>下载 CV</a>
+        <div class="mt-8">
+          <a class="btn-primary" href={withBase(profile.cvUrl)}>
+            <span data-lang="cn">下载 CV</span>
+            <span data-lang="en">Download CV</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>

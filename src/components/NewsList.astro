@@ -16,10 +16,10 @@ const { items } = Astro.props;
 <div class="space-y-4">
   {
     items.map((item) => (
-      <article class="grid gap-3 border-b border-line pb-4 sm:grid-cols-[7rem_1fr]">
+      <article class="card grid gap-3 sm:grid-cols-[7rem_1fr]">
         <div>
-          <p class="text-sm font-semibold text-accent">{item.date}</p>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-muted">{item.category}</p>
+          <p class="font-mono text-sm font-semibold text-accent">{item.date}</p>
+          <p class="mt-1 font-mono text-xs font-semibold uppercase tracking-widest text-muted">{item.category}</p>
         </div>
         <div>
           <h3 class="font-semibold text-ink">{item.title}</h3>
