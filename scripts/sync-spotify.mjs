@@ -26,24 +26,73 @@ function escapeSingleQuotes(value) {
     .trim();
 }
 
-async function fetchViaWebApi(clientId, clientSecret) {
+function normalizeKey(title, artist) {
+  return `${String(title ?? '').toLowerCase().trim()}::${String(artist ?? '').toLowerCase().trim()}`;
+}
+
+async function getAccessToken({ clientId, clientSecret, refreshToken }) {
   const credentials = Buffer.from(`${clientId}:${clientSecret}`).toString('base64');
+  const body = refreshToken
+    ? new URLSearchParams({ grant_type: 'refresh_token', refresh_token: refreshToken }).toString()
+    : 'grant_type=client_credentials';
+
   const tokenRes = await fetch('https://accounts.spotify.com/api/token', {
     method: 'POST',
     headers: {
       Authorization: `Basic ${credentials}`,
       'Content-Type': 'application/x-www-form-urlencoded'
     },
-    body: 'grant_type=client_credentials'
+    body
   });
 
   if (!tokenRes.ok) {
-    throw new Error(`Spotify token request failed (${tokenRes.status})`);
+    const errText = await tokenRes.text().catch(() => '');
+    throw new Error(`Spotify token request failed (${tokenRes.status}): ${errText.slice(0, 160)}`);
   }
 
-  const { access_token: token } = await tokenRes.json();
+  const data = await tokenRes.json();
+  return data.access_token;
+}
+
+async function fetchTopTrackScores(token) {
+  const ranges = [
+    { name: 'long_term', base: 300, step: 4 },
+    { name: 'medium_term', base: 150, step: 2 },
+    { name: 'short_term', base: 60, step: 1 }
+  ];
+
+  const byId = new Map();
+  const byKey = new Map();
+
+  for (const range of ranges) {
+    const res = await fetch(
+      `https://api.spotify.com/v1/me/top/tracks?time_range=${range.name}&limit=50`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+    if (!res.ok) {
+      console.warn(`[sync:spotify] Warning: failed to fetch top tracks (${range.name}, HTTP ${res.status})`);
+      continue;
+    }
+    const data = await res.json();
+    (data.items ?? []).forEach((track, index) => {
+      if (!track?.name) return;
+      const score = Math.max(1, range.base - index * range.step);
+      if (track.id) {
+        byId.set(track.id, (byId.get(track.id) ?? 0) + score);
+      }
+      const artist = (track.artists ?? []).map((a) => a.name).filter(Boolean).join(', ');
+      const key = normalizeKey(track.name, artist);
+      byKey.set(key, (byKey.get(key) ?? 0) + score);
+    });
+  }
+
+  return { byId, byKey };
+}
+
+async function fetchViaWebApi({ clientId, clientSecret, refreshToken }) {
+  const token = await getAccessToken({ clientId, clientSecret, refreshToken });
   const tracks = [];
-  let nextUrl = `https://api.spotify.com/v1/playlists/${PLAYLIST_ID}/tracks?limit=100&fields=items(track(name,duration_ms,artists(name))),next`;
+  let nextUrl = `https://api.spotify.com/v1/playlists/${PLAYLIST_ID}/tracks?limit=100&fields=items(track(id,name,duration_ms,artists(name))),next`;
 
   while (nextUrl) {
     const pageRes = await fetch(nextUrl, {
@@ -58,15 +107,42 @@ async function fetchViaWebApi(clientId, clientSecret) {
       if (!track?.name) continue;
       const artist = (track.artists ?? []).map((a) => a.name).filter(Boolean).join(', ');
       tracks.push({
+        id: track.id ?? '',
         title: track.name,
         artist,
-        duration: formatDuration(track.duration_ms)
+        duration: formatDuration(track.duration_ms),
+        originalIndex: tracks.length
       });
     }
     nextUrl = pageData.next ?? null;
   }
 
-  return { source: 'Spotify Web API', tracks };
+  let sortedByTop = false;
+  let matchedTopCount = 0;
+
+  if (refreshToken) {
+    const { byId, byKey } = await fetchTopTrackScores(token);
+    if (byId.size > 0 || byKey.size > 0) {
+      tracks.forEach((track) => {
+        const idScore = track.id ? byId.get(track.id) ?? 0 : 0;
+        const keyScore = byKey.get(normalizeKey(track.title, track.artist)) ?? 0;
+        track.affinityScore = Math.max(idScore, keyScore);
+        if (track.affinityScore > 0) matchedTopCount += 1;
+      });
+      tracks.sort((a, b) => {
+        if (b.affinityScore !== a.affinityScore) return b.affinityScore - a.affinityScore;
+        return a.originalIndex - b.originalIndex;
+      });
+      sortedByTop = true;
+    }
+  }
+
+  return {
+    source: sortedByTop
+      ? `Spotify Web API (sorted by top-listened, ${matchedTopCount} matched)`
+      : 'Spotify Web API',
+    tracks
+  };
 }
 
 async function fetchViaEmbedPage() {
@@ -117,11 +193,12 @@ function renderTsModule(tracks) {
 async function main() {
   const clientId = process.env.SPOTIFY_CLIENT_ID?.trim();
   const clientSecret = process.env.SPOTIFY_CLIENT_SECRET?.trim();
+  const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN?.trim();
 
   try {
     const result =
       clientId && clientSecret
-        ? await fetchViaWebApi(clientId, clientSecret)
+        ? await fetchViaWebApi({ clientId, clientSecret, refreshToken })
         : await fetchViaEmbedPage();
 
     if (!result.tracks.length) {

@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "sync:spotify": "node scripts/sync-spotify.mjs"
+    "sync:spotify": "node scripts/sync-spotify.mjs",
+    "auth:spotify": "node scripts/spotify-auth.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.0",
