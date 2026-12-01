@@ -92,7 +92,7 @@ async function fetchTopTrackScores(token) {
 async function fetchViaWebApi({ clientId, clientSecret, refreshToken }) {
   const token = await getAccessToken({ clientId, clientSecret, refreshToken });
   const tracks = [];
-  let nextUrl = `https://api.spotify.com/v1/playlists/${PLAYLIST_ID}/tracks?limit=100&fields=items(track(id,name,duration_ms,artists(name))),next`;
+  let nextUrl = `https://api.spotify.com/v1/playlists/${PLAYLIST_ID}/items?limit=100`;
 
   while (nextUrl) {
     const pageRes = await fetch(nextUrl, {
@@ -102,8 +102,8 @@ async function fetchViaWebApi({ clientId, clientSecret, refreshToken }) {
       throw new Error(`Spotify Web API request failed (${pageRes.status})`);
     }
     const pageData = await pageRes.json();
-    for (const item of pageData.items ?? []) {
-      const track = item?.track;
+    for (const entry of pageData.items ?? []) {
+      const track = entry?.item ?? entry?.track;
       if (!track?.name) continue;
       const artist = (track.artists ?? []).map((a) => a.name).filter(Boolean).join(', ');
       tracks.push({
